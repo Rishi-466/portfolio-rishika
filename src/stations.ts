@@ -333,9 +333,10 @@ function govreason(): Station {
   island(g, 5, P.paper)
   // the library
   const shelf = group(g, -0.4, 0, -3)
-  put(shelf, box(5.4, 3.5, 1, P.ink, 0.1), 0, 1.75, 0)
+  // two shelves high, so its top stays clear of the sign and lamps that stand in front of it
+  put(shelf, box(5.4, 2.42, 1, P.ink, 0.1), 0, 1.21, 0)
   const spine = [P.tomato, P.azure, P.sun, P.mint, P.paper]
-  for (let row = 0; row < 3; row++) {
+  for (let row = 0; row < 2; row++) {
     put(shelf, box(5, 0.08, 0.9, P.paper, 0.02), 0, 0.42 + row * 1.08, 0.12)
     let x = -2.35
     for (let i = 0; x < 2.2; i++) {
@@ -395,7 +396,7 @@ function govreason(): Station {
       }),
     )
   const docs = [0, 1, 2].map((i) => {
-    const home = new V(-2.2 + i * 1.7, 2.9, -2.4)
+    const home = new V(-2.2 + i * 1.7, 1.85, -2.4)
     const to = new V(-3.3 + i * 1.2, 2.5 + (i % 2) * 0.6, 1.7 - i * 0.15)
     const d = put(g, box(1.15, 1.5, 0.05, page(i), 0.02), home.x, home.y, home.z)
     const tether = put(g, mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 6), M(P.tomato)))
