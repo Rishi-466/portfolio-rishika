@@ -50,7 +50,7 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
   const N = stations.length
   // stations hang in a loose column: each wire leaves downward and drops into the next from above,
   // so it never crosses the text side of the screen
-  const O = stations.map((_, i) => new V(i * 9, -i * 24, 4 * Math.sin(i * 2.1)))
+  const O = stations.map((_, i) => new V(i * 9, -i * 32, 4 * Math.sin(i * 2.1)))
   const pts: THREE.Vector3[] = []
   const air: boolean[] = []
   const first: number[] = []
@@ -278,7 +278,7 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
     ctx.squash = 1
 
     stations.forEach((sj, j) => {
-      const vis = s > j - (j > 0 ? 1 - pinned[j - 1] : 0) - 0.2 && s < j + 1.15
+      const vis = j === i || (j === i + 1 && w > 0) // only the current station, plus the next while travelling to it
       sj.g.visible = vis
       if (!vis) return
       const kj = j < i ? 1 : j > i ? 0 : k

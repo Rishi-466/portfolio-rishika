@@ -444,7 +444,7 @@ function govreason(): Station {
       if (ok && okAt < 0) okAt = c.time
       if (!ok) okAt = -1
       const age = ok ? c.time - okAt : 0
-      stamp.position.y = 2.4 * (1 - smooth(0, 0.16, age) * (1 - smooth(0.4, 0.8, age)))
+      stamp.position.y = 1.5 * (1 - smooth(0, 0.16, age) * (1 - smooth(0.4, 0.8, age)))
       mark.visible = ok && age > 0.16
       arm.rotation.x = -armSp.step(ok && k > 0.68 ? 1 : 0, c.dt) * 1.25
       sign.rotation.x = signSp.step(ok ? 1 : 0, c.dt) * Math.PI
@@ -500,7 +500,7 @@ function govbench(): Station {
   const rowSp = springs(4, 60, 13)
   const st: Station = {
     g,
-    R: 5.7,
+    R: 5.4,
     az: -0.45,
     pol: 62,
     fy: 1.7,
