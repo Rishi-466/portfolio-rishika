@@ -1131,4 +1131,4 @@ function contact(): Station {
   }
 }
 
-export const buildStations = (): Station[] => [hero(), about(), wins(), govreason(), govbench(), geosick(), plastivize(), solo(), skillBoard(), contact()]
+export const stationMakers: (() => Station)[] = [hero, about, wins, govreason, govbench, geosick, plastivize, solo, skillBoard, contact]

@@ -3,7 +3,7 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { chapters } from './chapters'
-import { buildStations, type Ctx } from './stations'
+import { stationMakers, type Station, type Ctx } from './stations'
 import { P, M, clamp, smooth, lerp } from './kit'
 
 const V = THREE.Vector3
@@ -41,7 +41,12 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
   scene.add(sunLight, sunLight.target)
 
   // ── stations and the wire through them ──
-  const stations = buildStations()
+  // built one per task so the loader keeps animating and the main thread never stalls for long
+  const stations: Station[] = []
+  for (const make of stationMakers) {
+    stations.push(make())
+    await new Promise((r) => setTimeout(r))
+  }
   const N = stations.length
   // stations hang in a loose column: each wire leaves downward and drops into the next from above,
   // so it never crosses the text side of the screen

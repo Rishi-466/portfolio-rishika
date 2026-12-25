@@ -23,16 +23,9 @@
     <script type="application/ld+json"><!--jsonld--></script>
     <script>
       // Decide before first paint: 3D ride (html.go) or the static page (html.still).
+      // If WebGL turns out to be missing, main.ts falls back to the static page.
       ;(function () {
         var still = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]still\b/.test(location.search)
-        if (!still) {
-          try {
-            var c = document.createElement('canvas')
-            still = !(c.getContext('webgl2') || c.getContext('webgl'))
-          } catch (e) {
-            still = true
-          }
-        }
         document.documentElement.className = still ? 'still' : 'go loading'
       })()
     </script>
