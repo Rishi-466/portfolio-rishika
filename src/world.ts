@@ -222,7 +222,7 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
     out.f.y += st.fy
     const side = chapters[j].side
     out.ox = sm ? 0 : side === 0 ? 0.2 : side * 0.225
-    out.oy = sm ? 0.5 - free[j] / 2 - (side === 0 ? 0.1 : 0.03) : side === 0 ? -0.06 : 0
+    out.oy = sm ? 0.5 - free[j] / 2 - (side === 0 ? 0.1 : 0.03) : side === 0 ? 0.04 : 0
   }
 
   // adaptive quality: drop resolution, then shadows, if frames run long

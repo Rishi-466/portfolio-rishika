@@ -256,7 +256,9 @@ function wins(): Station {
     const pic = new THREE.MeshBasicMaterial({ color: 0xded6c6 })
     put(card, new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1), pic), 0, 0.11, 0.03)
     const img = new Image()
-    img.onload = () => {
+    img.src = `/wins/${h.slug}-${h.photo.widths[0]}.webp`
+    // decode() finishes off the main thread, so the print can be textured without a hitch
+    img.decode().then(() => {
       const tx = new THREE.Texture(img)
       tx.colorSpace = THREE.SRGBColorSpace
       const cover = Math.min(1, 1.5 / (img.width / img.height)) // crop wide photos to the print's 3:2 window
@@ -266,8 +268,7 @@ function wins(): Station {
       pic.map = tx
       pic.color.set(0xffffff)
       pic.needsUpdate = true
-    }
-    img.src = `/wins/${h.slug}-${h.photo.widths[0]}.webp`
+    }, () => {})
     return { t, pr, card, size, ring, hit: -9, href: `#win-${h.slug}` }
   })
   const psp = springs(list.length, 110, 11)

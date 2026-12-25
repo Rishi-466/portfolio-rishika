@@ -1981,6 +1981,10 @@ html.go .loader {
     font-size: 1rem;
     margin-bottom: 8px;
   }
+  html.go .shot,
+  html.go .avatar {
+    display: none; /* the screenshot lives on the "how it works" card here, so the words fit without scrolling */
+  }
 }
 /* tablet held upright: card floats under the scene */
 @media (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) {
@@ -1989,7 +1993,7 @@ html.go .loader {
     left: 50%;
     bottom: max(30px, env(safe-area-inset-bottom));
     width: min(800px, calc(100vw - 96px));
-    max-height: 45svh;
+    max-height: 50svh;
     translate: -50% calc(100% + 60px);
   }
   html.go .ch.on .panel {
@@ -2007,7 +2011,7 @@ html.go .loader {
     font-size: 0.92rem;
   }
   html.go .wins small {
-    font-size: 0.74rem;
+    display: none;
   }
   html.go .wins .res {
     grid-column: 1 / -1;
