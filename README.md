@@ -9,13 +9,19 @@ All text lives in `src/data.ts` (the 3D signs and flags read from it too).
 - LinkedIn: set `profile.linkedin` to the full URL; the link appears once it is non-empty.
 - Photo: put the file at `public/rishika.jpg` and set `profile.photo: '/rishika.jpg'`; it replaces the NR badge.
 - Experience roles/dates left as `''` are hidden until filled in.
+- Win photos: `public/wins/<slug>-<width>.webp`; each win in `hackathons.list` names its sizes, alt text, card rows and story.
+  Stories carry `storyDraft: true` until you have read and approved them.
+- Project cards ("How it works"): `what`, `how` and `uses` on each project, taken from that project's README.
 
 ## Where things are
 - `src/chapters.ts`: chapter order, colours, text side, scroll length
 - `src/render.ts`: HTML for every chapter
 - `src/stations.ts`: the 3D contraption for each chapter
 - `src/world.ts`: wire, bead, camera, render loop
-- `src/main.ts`: loader, scroll state, DOM effects
+- `src/main.ts`: loader, scroll state, DOM effects, story cards, phone sheet and bar
+- `src/feel.ts`: haptics, tilt and shake for touch devices (all optional, with an off switch in the menu)
+
+Every card has its own link, for example `/#win-paranox` or `/#work-geosick`.
 
 Visitors with reduced motion or no WebGL get a static page with the same content. Preview it with `?still`.
 
