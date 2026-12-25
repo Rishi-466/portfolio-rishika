@@ -246,9 +246,10 @@ async function ride() {
     world!.frame(s, now / 1000, dt, ptr.x, ptr.y, now - ptr.moved < 250)
   }
   requestAnimationFrame(frame)
-  // for screenshots: __go(2.4) freezes user scrolling and jumps to chapter 2, 40% through
-  ;(window as any).__go = (s: number) => {
-    lenis.stop()
-    scrollTo(0, tops[Math.floor(s)] + heights[Math.floor(s)] * (s % 1))
-  }
+  // dev only, for screenshots: __go(2.4) freezes user scrolling and jumps to chapter 2, 40% through
+  if (import.meta.env.DEV)
+    (window as any).__go = (s: number) => {
+      lenis.stop()
+      scrollTo(0, tops[Math.floor(s)] + heights[Math.floor(s)] * (s % 1))
+    }
 }
