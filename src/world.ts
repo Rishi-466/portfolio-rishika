@@ -183,14 +183,14 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
     const st = stations[j]
     const sm = small()
     // the scene gets roughly half the screen: the right/left half on desktop, the top half on phones
-    const region = sm ? Math.min(innerWidth, innerHeight * free[j] * 0.86) : Math.min(innerWidth * 0.5, innerHeight)
+    const region = sm ? Math.min(innerWidth, innerHeight * free[j] * 0.86) : Math.min(innerWidth * 0.46, innerHeight)
     out.dist = (st.R * (st.fit ?? 1)) / (Math.tan((FOV * Math.PI) / 360) * (region / innerHeight))
     out.az = st.az + (st.drift ?? 0) * (k - 0.5)
     out.pol = (st.pol * Math.PI) / 180
     out.f.copy(O[j])
     out.f.y += st.fy
     const side = chapters[j].side
-    out.ox = sm ? 0 : side === 0 ? 0.2 : side * 0.24
+    out.ox = sm ? 0 : side === 0 ? 0.2 : side * 0.225
     out.oy = sm ? 0.5 - free[j] / 2 - (side === 0 ? 0.1 : 0.03) : side === 0 ? -0.06 : 0
   }
 

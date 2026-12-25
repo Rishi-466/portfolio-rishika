@@ -21,7 +21,6 @@
   --sun: #ffc531;
   --azure: #2e8bff;
   --mint: #19c9a3;
-  --bg: #ffc531;
   --fg: var(--ink);
   --ease: cubic-bezier(0.2, 0.85, 0.2, 1);
   --mono: 'DM Mono', ui-monospace, monospace;
@@ -40,7 +39,7 @@ html.go {
 }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--sun);
   color: var(--ink);
   font: 400 1.0625rem/1.5 'Bricolage', system-ui, sans-serif;
   font-optical-sizing: auto;
@@ -599,6 +598,7 @@ h2 {
 .rail,
 .cursor,
 .loader,
+.ticker,
 #gl {
   display: none;
 }
@@ -711,6 +711,31 @@ html.go .ch-top .panel {
 }
 html.go .ch-top .lead {
   max-width: none;
+}
+
+html.go body {
+  background: linear-gradient(-4deg, var(--b, #ffc531) var(--wipe, 0%), var(--a, #ffc531) var(--wipe, 0%)) fixed;
+}
+html.go .ticker {
+  display: block;
+  position: fixed;
+  left: 0;
+  top: 50%;
+  z-index: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: max(24vw, 30vh);
+  line-height: 0.8;
+  font-weight: 800;
+  font-stretch: 76%;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+html.go .ticker.to-dark {
+  color: var(--tomato);
 }
 
 /* reveal choreography */
@@ -1024,7 +1049,7 @@ html.go .loader {
   html.go .panel {
     width: 100%;
     padding: 56px 20px 22px;
-    background: linear-gradient(to bottom, transparent, var(--bg) 56px);
+    background: linear-gradient(to bottom, transparent, var(--c) 56px);
   }
   html.go .ch-top .panel {
     width: 100%;

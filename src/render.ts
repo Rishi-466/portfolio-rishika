@@ -188,6 +188,7 @@ export function renderApp() {
   </div>
   <div class="loader-bars"><i></i><i></i><i></i><i></i><i></i></div>
 </div>
+<div class="ticker" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="nav">
   <a class="mark" href="#top" aria-label="${esc(profile.name)}, back to top"><span class="dot" aria-hidden="true"></span>${esc(profile.initials)}</a>

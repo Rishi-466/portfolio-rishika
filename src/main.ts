@@ -118,13 +118,14 @@ async function ride() {
   $$('[data-sync]').forEach((el) => (lists[el.dataset.sync!] ??= []).push(el))
   const onSync = (kind: string, n: number) => lists[kind]?.forEach((el, k) => el.classList.toggle('lit', k < n))
 
-  const rgb = chapters.map((c) => [1, 3, 5].map((k) => parseInt(c.bg.slice(k, k + 2), 16)))
   const name = $('.name')
   const nameChars = $$('.name .c')
   let charBox: { x: number; y: number }[] = []
   const railEl = $('.rail')
   const railBead = $('.rail-bead')
   const railLinks = $$('.rail a')
+  const ticker = $('.ticker')
+  let tickFor = -1
   let lastBg = ''
   let cur = -1
 
@@ -182,12 +183,15 @@ async function ride() {
     const t = clamp((y - tops[i]) / heights[i])
     const s = i + t
 
-    // page colour follows the chapter, blending while the bead travels between two
+    // page colour: the next chapter's colour rises from the bottom while the bead travels down to it
     const w = i < N - 1 ? smooth(pinned[i], 1, t) : 0
-    const a = rgb[i]
-    const b = rgb[Math.min(N - 1, i + 1)]
-    const bg = `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * w)).join(' ')})`
-    if (bg !== lastBg) html.style.setProperty('--bg', (lastBg = bg))
+    const bg = `${i}|${w.toFixed(3)}`
+    if (bg !== lastBg) {
+      lastBg = bg
+      html.style.setProperty('--a', chapters[i].bg)
+      html.style.setProperty('--b', chapters[Math.min(N - 1, i + 1)].bg)
+      html.style.setProperty('--wipe', (w * 112 - 6).toFixed(2) + '%')
+    }
     const near = w > 0.5 ? i + 1 : i
     html.classList.toggle('dark', !!chapters[near].dark)
 
@@ -200,6 +204,18 @@ async function ride() {
       cur = near
     }
     railBead.style.transform = `translateY(${clamp(s / (N - 1 + pinned[N - 1])) * (railEl.clientHeight - 12)}px)`
+
+    // between chapters the next chapter's name sweeps across behind the wire
+    const wl = i < N - 1 ? clamp((t - pinned[i]) / (1 - pinned[i])) : 0
+    if (wl > 0 && wl < 1) {
+      if (tickFor !== i) {
+        tickFor = i
+        ticker.textContent = (chapters[i + 1].label + ' \u2014 ').repeat(3)
+        ticker.classList.toggle('to-dark', !!chapters[i + 1].dark)
+      }
+      ticker.style.opacity = String(Math.min(1, Math.sin(Math.PI * wl) * 1.6))
+      ticker.style.transform = `translate3d(${(0.55 - wl * 1.5) * innerWidth}px, -50%, 0)`
+    } else if (ticker.style.opacity !== '0') ticker.style.opacity = '0'
 
     // hero name: drifts up and away; letters squeeze away from the cursor
     if (s < 1) {

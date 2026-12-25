@@ -405,7 +405,7 @@ function govreason(): Station {
   mark.rotation.x = -Math.PI / 2
   const armSp = new Spring(70, 8)
   const signSp = new Spring(60, 9)
-  const stampSp = new Spring(160, 12)
+  let okAt = -1
   const a = new V()
   const b = new V()
   const st: Station = {
@@ -441,11 +441,11 @@ function govreason(): Station {
         lamps[i].emissive.setHex(done ? 0x0a7a5f : 0)
       })
       const ok = cited === 3 && k > 0.62
-      const sdown = stampSp.step(ok ? 1 : 0, c.dt)
-      stamp.position.y = lerp(2.4, 0, clamp(sdown))
-      stamp.scale.y = 1 - Math.max(0, sdown - 1) * 2
-      mark.visible = sdown > 0.95 || (ok && mark.visible)
-      if (!ok) mark.visible = false
+      if (ok && okAt < 0) okAt = c.time
+      if (!ok) okAt = -1
+      const age = ok ? c.time - okAt : 0
+      stamp.position.y = 2.4 * (1 - smooth(0, 0.16, age) * (1 - smooth(0.4, 0.8, age)))
+      mark.visible = ok && age > 0.16
       arm.rotation.x = -armSp.step(ok && k > 0.68 ? 1 : 0, c.dt) * 1.25
       sign.rotation.x = signSp.step(ok ? 1 : 0, c.dt) * Math.PI
     },
