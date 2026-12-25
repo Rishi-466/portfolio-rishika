@@ -1,4 +1,5 @@
-// Every word on the site lives here. Edit this file, rebuild, redeploy.
+// Every word on the site lives here (the 3D scene reads its labels from here too).
+// Edit this file, rebuild, redeploy.
 // Mirrors ../facts.json. Leave a string empty ("") to hide that field.
 
 export const profile = {
@@ -11,7 +12,7 @@ export const profile = {
   github: 'Rishi-466',
   linkedin: '', // TODO: paste the full LinkedIn URL; the link stays hidden while empty
   // Photo: drop the file at /public/rishika.jpg and set photo: '/rishika.jpg'.
-  // While empty, the generative NR monogram is shown instead.
+  // While empty, the NR monogram badge is shown instead.
   photo: '',
   location: 'Hyderabad, India',
   intro:
@@ -62,6 +63,7 @@ export type Project = {
   image?: string
   team: boolean
   tags: string[]
+  line?: string // short line shown above the blurb
 }
 
 export const TEAM_LABEL = 'Team project \u00b7 with Nikshith Nooka'
@@ -72,7 +74,9 @@ export const projects: Project[] = [
     blurb: 'Evidence-contracted RAG for Indian welfare schemes that refuses to answer without a cited source.',
     repo: 'https://github.com/Rishi-466/GovReason-Rag',
     upstream: 'https://github.com/nikshith-nooka/GovReason-Rag',
+    live: 'https://govreason.rishikas.cv',
     image: 'govreason',
+    line: 'No source, no answer.',
     team: true,
     tags: ['RAG', 'Civic tech'],
   },
@@ -81,7 +85,9 @@ export const projects: Project[] = [
     blurb: 'Benchmark and clinician workbench for governed multi-agent clinical AI.',
     repo: 'https://github.com/Rishi-466/GovMed-AI',
     upstream: 'https://github.com/nikshith-nooka/GovMed-AI',
+    live: 'https://govmed.rishikas.cv',
     image: 'govbench',
+    line: 'Agents get checked before they get trusted.',
     team: true,
     tags: ['Multi-agent', 'LLM evals', 'Health'],
   },
@@ -92,6 +98,7 @@ export const projects: Project[] = [
     upstream: 'https://github.com/nikshith-nooka/GeoSick--AI',
     live: 'https://geosick.rishikas.cv',
     image: 'geosick',
+    line: 'Your surroundings, read on your own device.',
     team: true,
     tags: ['On-device AI', 'Health'],
   },
@@ -102,6 +109,7 @@ export const projects: Project[] = [
     upstream: 'https://github.com/nikshith-nooka/Plastivize-AI',
     live: 'https://plastivize.rishikas.cv',
     image: 'plastivize',
+    line: 'Scan it. Sort it. Earn it.',
     team: true,
     tags: ['Computer vision', 'Climate'],
   },
@@ -136,3 +144,19 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Web', items: ['TypeScript', 'React', 'Next.js', 'Node.js', 'FastAPI', 'Tailwind CSS', 'Three.js'] },
   { group: 'Data & cloud', items: ['PostgreSQL', 'MongoDB', 'Supabase', 'Firebase', 'Docker', 'GCP', 'AWS', 'Git'] },
 ]
+
+// Headlines and small interface copy.
+export const copy = {
+  title: 'Namburi Rishika \u00b7 AI/ML student building AI that shows its work',
+  description:
+    'Namburi Rishika is an AI/ML student at Malla Reddy University, Hyderabad (CGPA 9.39, class of 2027) and an eight-time hackathon winner building trustworthy AI for health, civic tech and the planet.',
+  heroEyebrow: 'AI & ML \u00b7 Hyderabad \u00b7 Class of 2027',
+  heroLead: 'I build AI that shows its work.',
+  heroCue: 'Scroll to send the bead down the wire',
+  about: 'Learn the theory. Ship the proof.',
+  wins: 'Eight wins.',
+  solo: 'Built solo.',
+  skills: 'One bead per tool.',
+  contact: 'Say hello.',
+  contactNote: 'Email is the fastest way to reach me.',
+}
