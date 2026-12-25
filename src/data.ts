@@ -40,15 +40,16 @@ export const experience: Experience[] = [
 
 export const hackathons = {
   note: 'National and international wins, built as a team with Nikshith Nooka.',
+  // rank: 1 / 2 / 3 for a placing, 0 for a win with no placing given
   list: [
     { event: 'Paranox 2.0', detail: 'Duality AI, New Delhi', result: '1st place', rank: 1 },
     { event: 'HACK-A-THON 1.0', detail: 'eHRS, international', result: '3rd place', rank: 3 },
-    { event: 'Darknetrix', detail: 'GeoSick AI', result: 'Winner', rank: 1 },
-    { event: 'Code Surfers', detail: 'GeoSick AI', result: 'Winner', rank: 1 },
-    { event: 'Aignite', detail: 'Performance Predictor', result: 'Winner', rank: 1 },
-    { event: 'Promptathon', detail: 'Ojas AI', result: 'Winner', rank: 1 },
-    { event: 'Build With AI', detail: 'VanRaksha', result: 'Winner', rank: 1 },
-    { event: 'Nav Nirman', detail: 'PetGuide AI', result: 'Winner', rank: 1 },
+    { event: 'Darknetrix', detail: 'GeoSick AI', result: 'Winner', rank: 0 },
+    { event: 'Code Surfers', detail: 'GeoSick AI', result: 'Winner', rank: 0 },
+    { event: 'Aignite', detail: 'Performance Predictor', result: 'Winner', rank: 0 },
+    { event: 'Promptathon', detail: 'Ojas AI', result: 'Winner', rank: 0 },
+    { event: 'Build With AI', detail: 'VanRaksha', result: 'Winner', rank: 0 },
+    { event: 'Nav Nirman', detail: 'PetGuide AI', result: 'Winner', rank: 0 },
   ],
 }
 
