@@ -126,8 +126,7 @@ a { color: inherit; }
   font-variation-settings: 'SOFT' 100;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(255 143 196 / 0.45);
-  background: linear-gradient(160deg, rgb(255 143 196 / 0.18), rgb(142 233 255 / 0.12));
+  background: linear-gradient(160deg, rgb(255 143 196 / 0.38), rgb(142 233 255 / 0.22));
   -webkit-background-clip: text; background-clip: text;
   transition: opacity 1.2s var(--ease-out);
   user-select: none;
@@ -141,8 +140,8 @@ a { color: inherit; }
   letter-spacing: -0.05em;
   margin-left: -0.05em;
 }
-.hero-name span { display: block; }
-.hero-name span + span { padding-left: 0.55em; }
+.hero-name > span[aria-hidden] { display: block; }
+.hero-name > span:last-child { padding-left: 0.55em; }
 .hero-intro { margin-top: 2rem; max-width: 44ch; color: var(--mute); font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
 .hero-scroll {
