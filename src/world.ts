@@ -10,17 +10,29 @@ const V = THREE.Vector3
 const BALL_R = 0.42
 const FOV = 30
 
+// same split as the stylesheet: stacked = scene above the words (phones, upright tablets)
+const stackedMq = matchMedia('(max-width: 600px), (max-width: 1100px) and (orientation: portrait)')
+const tick = () => new Promise((r) => setTimeout(r))
+
 export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (kind: string, n: number) => void }) {
-  const small = () => innerWidth < 820
+  let W = innerWidth
+  let H = innerHeight
+  const small = () => W < 820
+  const stacked = () => stackedMq.matches
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.setClearColor(0, 0)
   renderer.toneMapping = THREE.NeutralToneMapping
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFShadowMap
-  let dpr = Math.min(devicePixelRatio, small() ? 1.5 : 2)
+  // resolution: never more than 2x (1.5x on phones), and never more than a fixed pixel budget,
+  // so a 4K or ultrawide window costs the same to draw as a laptop screen
+  let scale = 1 // lowered by watch() when frames run long
+  const dprFor = () => Math.max(0.75, Math.min(devicePixelRatio, small() ? 1.5 : 2, Math.sqrt((small() ? 2.2e6 : 4.2e6) / (W * H))) * scale)
+  let dpr = dprFor()
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 400)
+  await tick() // creating the context, the reflections and the stations each get their own task
   const pmrem = new THREE.PMREMGenerator(renderer)
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   scene.environmentIntensity = 0.55
@@ -43,11 +55,20 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
   // ── stations and the wire through them ──
   // built one per task so the loader keeps animating and the main thread never stalls for long
   const stations: Station[] = []
+  await tick()
   for (const make of stationMakers) {
     stations.push(make())
-    await new Promise((r) => setTimeout(r))
+    await tick()
   }
   const N = stations.length
+  // the four project contraptions open their "how it works" card when clicked
+  stations.forEach((st, i) => {
+    if (!/^gov|^geo|^plasti/.test(chapters[i].id)) return
+    const o = new THREE.Object3D()
+    o.position.y = st.fy
+    st.g.add(o)
+    ;(st.hits ??= []).push({ o, href: '#work-' + chapters[i].id, r: 0.16 })
+  })
   // stations hang in a loose column: each wire leaves downward and drops into the next from above,
   // so it never crosses the text side of the screen
   const O = stations.map((_, i) => new V(i * 9, -i * 32, 4 * Math.sin(i * 2.1)))
@@ -115,11 +136,12 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
     let e = j
     while (e + 1 < pts.length && key(e + 1) === kk) e++
     if (kk) {
-      const seg = (e - j + 1) * 14
+      const seg = (e - j + 1) * 12
       const sub = Array.from({ length: seg + 1 }, (_, n) => curve.getPoint((j - 1 + ((e - j + 1) * n) / seg) / (pts.length - 1)))
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sub), seg * 2, 0.075, 8), kk === 2 ? wirePaper : wireInk)
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sub), seg, 0.075, 7), kk === 2 ? wirePaper : wireInk)
       tube.castShadow = true
       scene.add(tube)
+      await tick()
     }
     j = e + 1
   }
@@ -151,6 +173,7 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
   const synced: Record<string, number> = {}
   const pokes: { o: THREE.Object3D; i: number; y0: number; y: number; v: number }[] = []
   const ctx: Ctx = {
+    cam: camera.position,
     ball: new V(),
     ptr: new V(),
     ptrOn: false,
@@ -175,10 +198,13 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
   const ndc = new THREE.Vector2()
   let tapped = false
 
-  function resize() {
+  function resize(w = W, h = H) {
+    W = w
+    H = h
+    dpr = dprFor()
     renderer.setPixelRatio(dpr)
-    renderer.setSize(innerWidth, innerHeight, false)
-    camera.aspect = innerWidth / innerHeight
+    renderer.setSize(W, H, false)
+    camera.aspect = W / H
   }
   resize()
 
@@ -186,10 +212,10 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
   const viewB = { az: 0, pol: 0, dist: 0, f: new V(), ox: 0, oy: 0 }
   function viewOf(j: number, k: number, out: typeof view) {
     const st = stations[j]
-    const sm = small()
-    // the scene gets roughly half the screen: the right/left half on desktop, the top half on phones
-    const region = sm ? Math.min(innerWidth, innerHeight * free[j] * 0.86) : Math.min(innerWidth * 0.46, innerHeight)
-    out.dist = (st.R * (st.fit ?? 1)) / (Math.tan((FOV * Math.PI) / 360) * (region / innerHeight))
+    const sm = stacked()
+    // the scene gets roughly half the screen: the right/left half in the side layout, the part above the words when stacked
+    const region = sm ? Math.min(W, H * free[j] * 0.86) : Math.min(W * 0.46, H)
+    out.dist = (st.R * (st.fit ?? 1)) / (Math.tan((FOV * Math.PI) / 360) * (region / H))
     out.az = st.az + (st.drift ?? 0) * (k - 0.5)
     out.pol = (st.pol * Math.PI) / 180
     out.f.copy(O[j])
@@ -208,13 +234,34 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
     if (slow > 45) {
       slow = 0
       if (dpr > 1) {
-        dpr = Math.max(1, dpr * 0.75)
+        scale *= 0.75
         resize()
       } else if (sunLight.castShadow) sunLight.castShadow = false
     }
   }
 
-  function frame(s: number, time: number, dt: number, px: number, py: number, ptrActive: boolean) {
+  // things you can open: each station lists objects and the #card they lead to
+  function pick(px: number, py: number) {
+    let best = ''
+    let bd = 1
+    stations.forEach((sj) => {
+      if (!sj.g.visible) return
+      for (const h of sj.hits ?? []) {
+        if (h.o.parent!.scale.x < 0.5) continue // not popped up yet
+        h.o.getWorldPosition(tmp2).project(camera)
+        const d = Math.hypot((tmp2.x * 0.5 + 0.5) * W - px, (-tmp2.y * 0.5 + 0.5) * H - py) / Math.max(34, h.r * Math.min(W, H))
+        if (d < bd) {
+          bd = d
+          best = h.href
+        }
+      }
+    })
+    return best
+  }
+  let hover = ''
+
+  /** lx, ly: where the viewer is looking from, -1..1 (cursor, or device tilt). orbit: extra swing in radians from a sideways drag. */
+  function frame(s: number, time: number, dt: number, px: number, py: number, ptrActive: boolean, lx: number, ly: number, orbit: number) {
     watch(dt)
     const i = Math.min(N - 1, Math.floor(s))
     const t = s - i
@@ -250,10 +297,10 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
       view.oy = lerp(view.oy, viewB.oy, e)
     }
     view.f.lerp(ctx.ball, 0.2 + 0.5 * Math.sin(Math.PI * e))
-    const nx = (px / innerWidth) * 2 - 1
-    const ny = (py / innerHeight) * 2 - 1
-    const az = view.az + nx * 0.07
-    const pol = clamp(view.pol - ny * 0.04, 0.2, 1.5)
+    const nx = (px / W) * 2 - 1
+    const ny = (py / H) * 2 - 1
+    const az = view.az + lx * 0.07 + orbit
+    const pol = clamp(view.pol - ly * 0.04, 0.2, 1.5)
     tmp.set(Math.sin(pol) * Math.sin(az), Math.cos(pol), Math.sin(pol) * Math.cos(az)).multiplyScalar(view.dist).add(view.f)
     const a = cam.init ? 1 - Math.exp(-dt * 5.5) : 1
     cam.pos.lerp(tmp, a)
@@ -263,7 +310,7 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
     cam.init = true
     camera.position.copy(cam.pos)
     camera.lookAt(cam.look)
-    camera.setViewOffset(innerWidth, innerHeight, -cam.ox * innerWidth, cam.oy * innerHeight, innerWidth, innerHeight)
+    camera.setViewOffset(W, H, -cam.ox * W, cam.oy * H, W, H)
     camera.updateMatrixWorld()
     sunLight.position.copy(cam.look).add(tmp2.set(7, 15, 6))
     sunLight.target.position.copy(cam.look)
@@ -293,7 +340,7 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
       if (!stations[p.i].g.visible) continue
       if ((ptrActive || tapped) && p.y === 0) {
         p.o.getWorldPosition(tmp).project(camera)
-        if (Math.hypot((tmp.x * 0.5 + 0.5) * innerWidth - px, (-tmp.y * 0.5 + 0.5) * innerHeight - py) < reach) p.v = 6
+        if (Math.hypot((tmp.x * 0.5 + 0.5) * W - px, (-tmp.y * 0.5 + 0.5) * H - py) < reach) p.v = 6
       }
       if (p.y > 0 || p.v > 0) {
         p.v -= 24 * dt
@@ -304,17 +351,39 @@ export async function createWorld(canvas: HTMLCanvasElement, opts: { onSync: (ki
       }
     }
     tapped = false
+    hover = ptrActive || hover ? pick(px, py) : ''
     renderer.render(scene, camera)
   }
 
   // warm every shader before the curtain lifts, so the first scroll never hitches
   camera.position.set(0, 0, 50)
   await renderer.compileAsync(scene, camera)
+  // then draw each station once into a tiny off-screen target, so its geometry and textures are already
+  // on the GPU when the bead arrives (otherwise the first frame of every chapter hitches)
+  const warmRT = new THREE.WebGLRenderTarget(8, 8)
+  renderer.setRenderTarget(warmRT)
+  for (let j = 0; j < N; j++) {
+    stations.forEach((sj, k) => (sj.g.visible = k === j))
+    viewOf(j, 0.5, view)
+    camera.position.set(0, 0.5, 1).normalize().multiplyScalar(view.dist).add(view.f)
+    camera.lookAt(view.f)
+    sunLight.position.copy(view.f).add(tmp2.set(7, 15, 6))
+    sunLight.target.position.copy(view.f)
+    sunLight.target.updateMatrixWorld()
+    renderer.render(scene, camera)
+    await tick()
+  }
+  renderer.setRenderTarget(null)
+  warmRT.dispose()
 
   return {
     frame,
     resize,
+    pick,
+    hover: () => hover,
     layout: (p: number[], f: number[]) => ((pinned = p), (free = f)),
     tap: () => (tapped = true),
+    /** every toy on screen jumps (shake) */
+    scatter: () => pokes.forEach((p) => stations[p.i].g.visible && (p.v = 5 + Math.random() * 6)),
   }
 }

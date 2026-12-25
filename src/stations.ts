@@ -10,6 +10,7 @@ const BALL_R = 0.42
 type Way = [number, number, number, boolean?] // x, y, z, true = no wire on the stretch leading here
 
 export interface Ctx {
+  cam: THREE.Vector3 // camera, world space
   ball: THREE.Vector3 // bead, world space
   ptr: THREE.Vector3 // pointer, world space
   ptrOn: boolean
@@ -32,6 +33,7 @@ export interface Station {
   ballAt?: (k: number, out: THREE.Vector3) => boolean
   transit?: 'loop' | 'helix'
   pokes?: THREE.Object3D[]
+  hits?: { o: THREE.Object3D; href: string; r: number }[] // clickable: o's screen position, within r (share of the screen's short side)
   update(k: number, f: number, c: Ctx): void
 }
 
@@ -246,15 +248,36 @@ function wins(): Station {
     const ring = put(arm, mesh(new THREE.TorusGeometry(0.5, 0.05, 8, 40), new THREE.MeshBasicMaterial({ color: P.paper, transparent: true })), 3, 0.06, 0)
     ring.rotation.x = Math.PI / 2
     ring.castShadow = ring.receiveShadow = false
-    return { t, size, ring, hit: -9 }
+    // the win's photo, as a print on a stick beside the cup; it turns to face the camera
+    const pr = group(arm, 4.72, 0, 0)
+    put(pr, cyl(0.035, 1.7, P.ink), 0, 0.85, 0)
+    const card = group(pr, 0, 2.3, 0)
+    put(card, box(1.7, 1.42, 0.05, P.white, 0.03))
+    const pic = new THREE.MeshBasicMaterial({ color: 0xded6c6 })
+    put(card, new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1), pic), 0, 0.11, 0.03)
+    const img = new Image()
+    img.onload = () => {
+      const tx = new THREE.Texture(img)
+      tx.colorSpace = THREE.SRGBColorSpace
+      const cover = Math.min(1, 1.5 / (img.width / img.height)) // crop wide photos to the print's 3:2 window
+      tx.repeat.x = cover
+      tx.offset.x = (1 - cover) / 2
+      tx.needsUpdate = true
+      pic.map = tx
+      pic.color.set(0xffffff)
+      pic.needsUpdate = true
+    }
+    img.src = `/wins/${h.slug}-${h.photo.widths[0]}.webp`
+    return { t, pr, card, size, ring, hit: -9, href: `#win-${h.slug}` }
   })
+  const psp = springs(list.length, 110, 11)
   const sp = springs(list.length, 150, 10)
   const last = list.length - 1
   const aIn = TH0 - 0.8
   const aOut = TH0 + (last + 1.1) * STEP
   const st: Station = {
     g,
-    R: 5.6,
+    R: 6.2,
     az: Math.PI / 2 - (TH0 + 3.5 * STEP),
     drift: -3.5,
     pol: 62,
@@ -286,6 +309,9 @@ function wins(): Station {
         if (on && tr.hit < 0) tr.hit = c.time
         if (!on) tr.hit = -9
         pop(tr.t, sp[j].step(on ? tr.size : 0, c.dt))
+        pop(tr.pr, psp[j].step(on ? 1 : 0, c.dt))
+        tr.pr.getWorldPosition(_l)
+        tr.pr.rotation.y = Math.atan2(c.cam.x - _l.x, c.cam.z - _l.z) - tr.pr.parent!.rotation.y
         const age = (c.time - tr.hit) * 1.8
         tr.ring.visible = on && age < 1
         tr.ring.scale.setScalar(1 + age * 2.2)
@@ -296,6 +322,7 @@ function wins(): Station {
     },
   }
   st.pokes = trophies.map((t) => t.t)
+  st.hits = trophies.map((t) => ({ o: t.card, href: t.href, r: 0.05 }))
   return st
 }
 
