@@ -46,11 +46,11 @@ a { color: inherit; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .skip {
-  position: fixed; left: 12px; top: -60px; z-index: 100;
+  position: fixed; left: 12px; top: 12px; z-index: 100; transform: translateY(-200%);
   background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px;
   font-weight: 600; text-decoration: none;
 }
-.skip:focus { top: 12px; }
+.skip:focus { transform: none; }
 
 .wrap { width: min(1240px, 100% - 2 * var(--gutter)); margin-inline: auto; }
 
@@ -76,7 +76,10 @@ a { color: inherit; }
   font-variation-settings: 'SOFT' 100;
   text-decoration: none;
   letter-spacing: -0.02em;
-  padding: 8px 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: rgb(20 16 42 / 0.6);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
 .nav nav {
   display: flex; gap: 2px; padding: 4px;
@@ -228,12 +231,11 @@ a { color: inherit; }
   display: flex; gap: 24px;
   padding-inline: max(var(--gutter), (100vw - 1240px) / 2);
   width: max-content;
-  perspective: 1200px;
 }
 .trophy {
   position: relative;
   flex: 0 0 clamp(260px, 22vw, 310px);
-  min-height: 400px;
+  min-height: 340px;
   display: flex; flex-direction: column; align-items: flex-start;
   padding: 28px;
   border-radius: 26px;
@@ -248,7 +250,7 @@ a { color: inherit; }
   opacity: 0; transition: opacity 0.4s var(--ease-out);
 }
 .trophy:hover::after { opacity: 1; }
-.medal { position: relative; width: 132px; aspect-ratio: 1; margin-bottom: 28px; transform: translateZ(40px); color: var(--gold); }
+.medal { position: relative; width: 132px; aspect-ratio: 1; margin-bottom: 28px; transform: translateZ(30px); color: var(--gold); }
 .medal-laurel { position: absolute; inset: 0; fill: currentColor; opacity: 0.85; }
 .medal-face {
   position: absolute; inset: 19%;
@@ -402,4 +404,8 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (min-width: 900px) {
+  .wins { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 }

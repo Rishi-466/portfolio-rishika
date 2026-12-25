@@ -55,6 +55,7 @@ export function useMotion(root: RefObject<HTMLElement | null>) {
       const track = q('[data-wins-track]')[0]
       const wins = q('[data-wins]')[0]
       const trophies = q('.trophy')
+      gsap.set(trophies, { transformPerspective: 900 })
       const inner = gsap.matchMedia()
       inner.add('(min-width: 900px)', () => {
         const dist = () => Math.max(0, track.scrollWidth - innerWidth + 64)

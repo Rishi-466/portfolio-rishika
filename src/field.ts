@@ -143,7 +143,7 @@ export async function startField(canvas: HTMLCanvasElement, lowPower: boolean): 
     aspect = w / h
     const wide = aspect > 1.1
     // where the monogram sits: right half on wide screens, upper area on phones
-    const scale = wide ? Math.min(1.25, aspect * 0.62) : Math.min(1.0, (aspect * 1.7) / 1.65)
+    const scale = wide ? Math.min(1.25, aspect * 0.62) : Math.min(1.0, (aspect * 1.85) / 1.65)
     gl.uniform1f(U.aspect, aspect)
     gl.uniform1f(U.scale, scale)
     gl.uniform2f(U.offset, wide ? aspect * 0.45 : 0, wide ? 0.05 : 0.42)
