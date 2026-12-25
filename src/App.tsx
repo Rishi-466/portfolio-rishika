@@ -12,7 +12,7 @@ export default function App() {
     <div ref={root}>
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav">
-        <a href="#top" className="nav-mark" aria-label={`${profile.name}, back to top`}>{profile.initials}</a>
+        <a href="#top" className="nav-mark">{profile.initials}<span className="sr-only">, {profile.name}, back to top</span></a>
         <nav aria-label="Sections">
           <a href="#wins">Wins</a>
           <a href="#work">Work</a>
@@ -75,8 +75,9 @@ function Hero() {
       <div className="hero-copy">
         <p className="hero-kicker" data-hero-fade>AI/ML student in {profile.location.split(',')[0]}</p>
         <h1 id="hero-name" className="hero-name" data-split-hero>
-          <span>{profile.last}</span>
-          <span>{profile.first}</span>
+          <span className="sr-only">{profile.name}</span>
+          <span aria-hidden="true">{profile.last}</span>
+          <span aria-hidden="true">{profile.first}</span>
         </h1>
         <p className="hero-intro" data-hero-fade>{profile.intro}</p>
         <div className="hero-cta" data-hero-fade>
