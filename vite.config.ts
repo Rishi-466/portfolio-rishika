@@ -1,16 +1,21 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { renderApp, jsonLd } from './src/render'
+import { copy } from './src/data'
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 
 export default defineConfig({
-  plugins: [react()],
-  // Preact's compat layer stands in for React at build time: same code, ~40 kB less JS.
-  resolve: {
-    alias: {
-      react: 'preact/compat',
-      'react-dom/client': 'preact/compat/client',
-      'react-dom': 'preact/compat',
-      'react/jsx-runtime': 'preact/jsx-runtime',
+  plugins: [
+    {
+      // Prerender: the page content is written into index.html from src/data.ts.
+      name: 'prerender',
+      transformIndexHtml: (html) =>
+        html
+          .replace('<!--app-->', renderApp())
+          .replace('<!--jsonld-->', jsonLd())
+          .replaceAll('%TITLE%', esc(copy.title))
+          .replaceAll('%DESC%', esc(copy.description)),
     },
-  },
-  build: { target: 'es2022', assetsInlineLimit: 0 },
+  ],
+  build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
 })
