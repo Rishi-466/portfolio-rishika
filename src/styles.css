@@ -1087,6 +1087,11 @@ html.go .loader {
   .kicker {
     margin-bottom: 10px;
   }
+  .team {
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
   .wins li {
     padding: 4px 8px;
     grid-template-columns: 18px 1fr auto;
