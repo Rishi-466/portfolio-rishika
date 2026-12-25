@@ -43,7 +43,8 @@ export const experience: Experience[] = [
 // a photo is never shown wider than its largest file (Paranox is a small original).
 // alt describes the scene without naming or describing the people in it.
 // rows: the fact lines on the story card. Only things stated in facts.json or legible in the photo.
-// story: 60 to 110 words, written from facts.json, the project READMEs and what the photo shows.
+// story: 60 to 110 words, written only from facts.json, the project READMEs and what the photo shows.
+// No invented scores, quotes, dates, team sizes or prize money, and nobody in a photo is named or described.
 // storyDraft: true means the owner has not yet read and approved the story. Edit freely, then set false.
 export type Win = {
   event: string
@@ -63,107 +64,130 @@ export const hackathons: { note: string; credit: string; list: Win[] } = {
   credit: 'Team win \u00b7 with Nikshith Nooka',
   list: [
     {
-      slug: 'paranox',
       event: 'Paranox 2.0',
+      slug: 'paranox',
       detail: 'Duality AI, New Delhi',
       result: '1st place',
       rank: 1,
       photo: { w: 458, h: 306, widths: [458] },
-      alt: 'Team on stage at Paranox 2.0 in front of a screen that reads "Best Duality AI\u2019s Space Track Team".',
-      rows: [['In the photo', 'The screen behind the stage reads \u201cBest Duality AI\u2019s Space Track Team\u201d.']],
+      alt: 'Team receiving the award on stage at Paranox 2.0, under a screen that reads Best Duality AI\u2019s Space Track Team.',
+      rows: [
+        ['Track', 'Duality AI Space Track'],
+        ['Where', 'New Delhi'],
+      ],
       story:
-        'The screen behind the stage says it in full: Best Duality AI\u2019s Space Track Team. Paranox 2.0 is the New Delhi one, and the one that ended in first place. A hackathon hands you a problem and a clock, and in the end only one thing counts: whether the build holds up when the judges are looking at it. Ours held. It is the win I point to first, because the proof is glowing on the wall behind us and there is nothing left to argue about.',
+        'Look at the screen behind the stage. In looping script it says \u201cBest Duality AI\u2019s Space Track Team\u201d, which is a very elegant way of announcing first place. Paranox 2.0 took the team to New Delhi for the Duality AI track, and this is the frame where the trip pays off: a microphone, a handover, and a slide doing all the bragging so that nobody on stage has to. Of the eight wins on this wire, this is the one that sits at the top of the list.',
       storyDraft: true,
     },
     {
-      slug: 'hack-a-thon',
       event: 'HACK-A-THON 1.0',
+      slug: 'hack-a-thon',
       detail: 'eHRS, international',
       result: '3rd place',
       rank: 3,
       photo: { w: 960, h: 639, widths: [480, 960] },
-      alt: 'Team holding certificates at HACK-A-THON 1.0 in front of a St. Peter\u2019s Engineering College banner.',
-      rows: [['In the photo', 'Certificates in hand, under a St. Peter\u2019s Engineering College banner.']],
+      alt: 'Team holding certificates at HACK-A-THON 1.0, in front of a St. Peter\u2019s Engineering College banner.',
+      rows: [
+        ['Entry', 'eHRS'],
+        ['Level', 'International'],
+        ['Banner', 'St. Peter\u2019s Engineering College'],
+      ],
       story:
-        'The record is short: eHRS, international, third place. The photo fills in the ending, certificates in hand under a St. Peter\u2019s Engineering College banner. Third is a useful place to finish. First tells you that you were right; third tells you exactly what to rebuild, and that list is worth more than the applause. We went home with the certificates and the list, and I still count this as a win, because we came back from it better than we arrived.',
+        'The banner says \u201cWelcome to HACK-A-THON 1.0\u201d, and the hyphens are doing a lot of work. This one was international, the banner behind the team carries the St. Peter\u2019s Engineering College name, and the entry was eHRS. Third place is the kind of result that stings for about a minute, until you count how many teams never reach a podium at all. Then the certificates come out, an envelope changes hands, and everyone squeezes into one frame. Bronze, worn like gold.',
       storyDraft: true,
     },
     {
-      slug: 'darknetrix',
       event: 'Darknetrix',
+      slug: 'darknetrix',
       detail: 'GeoSick AI',
       result: 'Winner',
       rank: 0,
       photo: { w: 960, h: 639, widths: [480, 960] },
-      alt: 'Team holding certificates on stage at Darknetrix in front of a Loyola Academy banner.',
-      rows: [['In the photo', 'On stage with certificates, in front of a Loyola Academy banner.']],
+      alt: 'Team receiving certificates on stage at Darknetrix, in front of a Loyola Academy banner.',
+      rows: [
+        ['Entry', 'GeoSick AI'],
+        ['Banner', 'Loyola Academy'],
+      ],
       story:
-        'GeoSick asks a plain question: what is around me right now that could make me ill? The air, the sun, the heat, a photo of the street outside. At Darknetrix that question won, and the photo shows the stage, the certificates and a Loyola Academy banner. The first hackathon version leaned on paid AI services. The version that is live today replaced them with models that run on your own device, so photos and symptoms are never uploaded. The win was where the real work started.',
+        'Red curtains, a Loyola Academy banner and certificates passing along a line on stage: Darknetrix looked the way a prize-giving should. The entry was GeoSick AI, an idea with one stubborn question behind it: what around me, right now, could make me sick? GeoSick started life at a hackathon and later grew into the on-device version you can open from this site. Darknetrix is where it got to stand on a stage and be handed paper that says winner.',
       storyDraft: true,
     },
     {
-      slug: 'code-surfers',
       event: 'Code Surfers',
+      slug: 'code-surfers',
       detail: 'GeoSick AI',
       result: 'Winner',
       rank: 0,
       photo: { w: 960, h: 428, widths: [480, 960] },
-      alt: 'Team standing together holding the award at Code Surfers.',
-      rows: [['In the photo', 'The team holding the award between them.']],
+      alt: 'Team receiving the award at Code Surfers, hands joined around it.',
+      rows: [
+        ['Entry', 'GeoSick AI'],
+      ],
       story:
-        'Same project, another room, same result. GeoSick went to Code Surfers and won again, and winning twice matters more than winning once: an idea that convinces one set of judges might be a lucky pitch, an idea that convinces two is starting to look like a product. The pitch is one sentence long. Your surroundings affect your health, and you should be able to check them yourself. In the photo the team is holding the award between them.',
+        'Same project, another verdict. GeoSick AI went to Code Surfers and came back a winner, which is the difference between one lucky weekend and an idea that holds up. The photo is the giveaway: no stage, no banner, just the team packed shoulder to shoulder with every hand reaching for the same slip of paper. Winning once proves you can build the thing. Winning twice with the same idea proves that someone other than you believes in it.',
       storyDraft: true,
     },
     {
-      slug: 'aignite',
       event: 'Aignite',
+      slug: 'aignite',
       detail: 'Performance Predictor',
       result: 'Winner',
       rank: 0,
       photo: { w: 960, h: 429, widths: [480, 960] },
-      alt: 'Team holding a certificate and a trophy at Aignite in front of a Malla Reddy University backdrop.',
-      rows: [['In the photo', 'A certificate and a trophy, in front of a Malla Reddy University backdrop.']],
+      alt: 'Team holding a trophy and a certificate at Aignite, in front of a Malla Reddy University backdrop.',
+      rows: [
+        ['Entry', 'Performance Predictor'],
+        ['Backdrop', 'Malla Reddy University'],
+      ],
       story:
-        'Aignite was on home ground: the backdrop in the photo carries the Malla Reddy University name, and in front of it there is a certificate and a trophy. The project was called Performance Predictor. Prediction is the oldest promise in machine learning and the easiest one to fake on a slide, so the only honest demo is a model making its call in front of people who can check the answer. This one came home with the trophy.',
+        'Home turf. The backdrop is a checkerboard of Malla Reddy University crests, the same university where the lectures happen, and that raises the stakes in a funny way: lose here and you hear about it in the corridor on Monday. The entry was Performance Predictor. The photo shows how it ended, with a shield-shaped trophy held front and centre and a certificate of merit beside it. Some wins you travel for. This one only needed a short walk and a steady nerve.',
       storyDraft: true,
     },
     {
-      slug: 'promptathon',
       event: 'Promptathon',
+      slug: 'promptathon',
       detail: 'Ojas AI',
       result: 'Winner',
       rank: 0,
       photo: { w: 960, h: 428, widths: [480, 960] },
-      alt: 'Team posing at Promptathon in front of a Malla Reddy University banner that reads "Internal Hackathon 2025".',
-      rows: [['In the photo', 'The banner reads \u201cInternal Hackathon 2025\u201d, Malla Reddy University.']],
+      alt: 'Team with a trophy at Promptathon, under a Malla Reddy University banner that reads Internal Hackathon 2025.',
+      rows: [
+        ['Entry', 'Ojas AI'],
+        ['Banner', 'Malla Reddy University, Internal Hackathon 2025'],
+      ],
       story:
-        'The banner behind the team reads Internal Hackathon 2025, Malla Reddy University. An internal contest sounds like the gentle kind. It is not: the other teams are people you share a campus with, and you will see every one of them again next week. Our entry was Ojas AI, and it won. There are no stage lights in this photo, just the team standing in front of the banner, which is what most real wins look like.',
+        'A prompt is the cheapest thing in AI to write and the hardest thing to get right, which makes a promptathon a strange and wonderful kind of contest. The entry here was Ojas AI. The photo catches the calm afterwards: a Malla Reddy University podium on one side, an \u201cInternal Hackathon 2025\u201d banner overhead, and a trophy held as if it might still be warm. No stage lights and no confetti. Just a quiet room, and the result.',
       storyDraft: true,
     },
     {
-      slug: 'build-with-ai',
       event: 'Build With AI',
+      slug: 'build-with-ai',
       detail: 'VanRaksha',
       result: 'Winner',
       rank: 0,
       photo: { w: 960, h: 428, widths: [480, 960] },
-      alt: 'Team standing beside large letters that spell "AI DAYS" at Build With AI.',
-      rows: [['In the photo', 'Giant letters beside the team spell \u201cAI DAYS\u201d.']],
+      alt: 'Team standing beside giant letters that spell AI DAYS at Build With AI.',
+      rows: [
+        ['Entry', 'VanRaksha'],
+      ],
       story:
-        'The giant letters beside the team spell AI DAYS. Build With AI is where VanRaksha won, and the name of the event is the whole brief: not a talk about AI, not slides about AI. Build with it, and show the thing working. That is my favourite kind of rule, because it leaves nowhere to hide. Either the build runs or it does not. VanRaksha was built, shown, and judged the winner.',
+        'Every event has that one photo spot, and at this one it was a row of waist-high letters spelling AI DAYS. The entry was VanRaksha, and the brief is right there in the name of the event: build with AI. There is no trophy in this frame and it does not need one. It has the look of the picture you take once the pressure is off, when the hard part is done and the only thing left to decide is who stands where.',
       storyDraft: true,
     },
     {
-      slug: 'nav-nirman',
       event: 'Nav Nirman',
+      slug: 'nav-nirman',
       detail: 'PetGuide AI',
       result: 'Winner',
       rank: 0,
       photo: { w: 960, h: 428, widths: [480, 960] },
-      alt: 'Team presenting at Nav Nirman beside a poster that reads "Department of AIML".',
-      rows: [['In the photo', 'Mid-presentation, beside a \u201cDepartment of AIML\u201d poster.']],
+      alt: 'Team receiving a trophy at Nav Nirman, beside a hand-made Department of AIML poster.',
+      rows: [
+        ['Entry', 'PetGuide AI'],
+        ['Poster', 'Department of AIML, Innovation & Entrepreneurship Cell'],
+      ],
       story:
-        'A pet cannot tell you what hurts. PetGuide AI was our answer to that: pet health triage with breed identification, skin photo checks and nutrition plans, run on the owner\u2019s own device. At Nav Nirman the idea was presented beside a Department of AIML poster, and that is the moment in the photo: mid-pitch, not mid-celebration. I like that this is the picture that survived. The explaining came first. The win came after.',
+        'The best detail is the poster: \u201cDepartment of AIML\u201d in hand-cut letters, a paper lightbulb, and Nav Nirman written across it. It is proudly home-made. The entry was PetGuide AI, pet health triage that runs on your own device, for the worried owner at midnight. The trophy changes hands in a computer lab with the lab rules still taped to the wall behind. Glamorous? No. But new things are rarely built in glamorous rooms.',
       storyDraft: true,
     },
   ],
