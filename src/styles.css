@@ -778,18 +778,22 @@ html.go [data-sync] {
     color 0.4s,
     transform 0.5s var(--ease);
 }
-html.go [data-sync]:not(.lit) {
-  opacity: 0.5;
-}
+/* unlit items stay readable (AA): the change is carried by fill, outline and position, not by fading the text out */
 html.go .wins li.lit {
   background: var(--paper);
 }
+html.go .skills li {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
 html.go .skills li:not(.lit) {
   transform: scale(0.9);
+  background: transparent;
+  color: var(--ink);
 }
 html.go .solo li:not(.lit),
 html.go .orgs li:not(.lit) {
   transform: translateX(-10px);
+  opacity: 0.72; /* ink at 72% is still above 5.5:1 on these chapter colours */
 }
 
 /* nav + rail + cursor */
