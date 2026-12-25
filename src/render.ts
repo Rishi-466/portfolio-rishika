@@ -1,12 +1,12 @@
 // Builds the whole page as an HTML string from data.ts. Runs at build time (see vite.config.ts),
 // so every word ships as real DOM text; the browser only adds motion on top.
-import { profile, education, experience, hackathons, projects, skills, copy, TEAM_LABEL } from './data'
+import { profile, education, experience, hackathons, projects, skills, copy, TEAM_LABEL } from './data.ts'
 
 const esc = (s: string | number) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
 // Chapter order drives the 3D stations too (src/chapters.ts must list the same ids).
-import { chapters } from './chapters'
+import { chapters } from './chapters.ts'
 
 const words = (s: string) =>
   s

@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
-import { renderApp, jsonLd } from './src/render'
-import { copy } from './src/data'
+import { renderApp, jsonLd } from './src/render.ts'
+import { copy } from './src/data.ts'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 
