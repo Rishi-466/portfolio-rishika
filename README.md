@@ -12,6 +12,7 @@ All text lives in `src/data.ts` (the 3D signs and flags read from it too).
 - Win photos: `public/wins/<slug>-<width>.webp`; each win in `hackathons.list` names its sizes, alt text, card rows and story.
   Stories carry `storyDraft: true` until you have read and approved them.
 - Project cards ("How it works"): `what`, `how` and `uses` on each project, taken from that project's README.
+- Solo projects (`team: false`) each get a crate in the "Built solo" scene, in the same order. Adding one means adding a colour, a position and a prize to `solo()` in `src/stations.ts`. There are five: News Intelligence, Evidence Travel Planner, MediZen, Product Manager, Engagement Invitation.
 
 ## Where things are
 - `src/chapters.ts`: chapter order, colours, text side, scroll length
