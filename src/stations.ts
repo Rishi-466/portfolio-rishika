@@ -840,13 +840,34 @@ function plastivize(): Station {
   }
 }
 
-// ───────────────────────── 7 · built solo: three crates, each pops its project ─────────────────────────
+// ───────────────────────── 7 · built solo: one crate per solo project, each pops its project ─────────────────────────
 function solo(): Station {
   const g = new THREE.Group()
   island(g, 5, P.paper)
-  const cols = [P.tomato, P.azure, P.mint]
-  const xs = [-2.7, 0, 2.7]
+  // Same order as the projects with team: false in data.ts.
+  const cols = [P.sun, 0xcdbcff, P.tomato, P.azure, P.mint]
+  const xs = [-3.5, -1.75, 0, 1.75, 3.5]
+  const zs = [-1.5, -2.3, -1.5, -2.3, -1.5]
   const prize = [
+    () => {
+      // News Intelligence: a folded newspaper
+      const p = new THREE.Group()
+      put(p, box(0.8, 0.12, 0.6, P.paper, 0.03))
+      put(p, box(0.6, 0.03, 0.12, P.ink, 0.01), 0, 0.07, -0.16)
+      put(p, box(0.6, 0.02, 0.05, P.ink, 0.01), 0, 0.07, 0.02)
+      put(p, box(0.42, 0.02, 0.05, P.ink, 0.01), -0.09, 0.07, 0.14)
+      put(p, sph(0.07, P.tomato, 16), 0.26, 0.09, 0.14)
+      p.rotation.x = 0.9
+      return p
+    },
+    () => {
+      // Evidence Travel Planner: a map pin
+      const p = new THREE.Group()
+      put(p, sph(0.32, P.tomato, 24), 0, 0.3, 0)
+      put(p, cone(0.26, 0.6, P.tomato), 0, -0.15, 0).rotation.x = Math.PI
+      put(p, sph(0.12, P.paper, 16), 0, 0.33, 0.25)
+      return p
+    },
     () => {
       // MediZen: a capsule
       const p = new THREE.Group()
@@ -874,7 +895,7 @@ function solo(): Station {
     },
   ]
   const crates = xs.map((x, i) => {
-    const z = i === 1 ? -2.3 : -1.5
+    const z = zs[i]
     const cr = group(g, x, 0, z)
     put(cr, box(1.6, 1.2, 1.6, cols[i], 0.1), 0, 0.6, 0)
     put(cr, box(1.64, 0.16, 0.3, P.paper, 0.03), 0, 0.6, 0.68)
@@ -894,15 +915,15 @@ function solo(): Station {
     pol: 58,
     fy: 1.4,
     frac: [],
+    // in, then a stop over each crate's bumper (index 2 + i * 2) with a dip between crates, then out
     way: [
-      [-5.6, 1.8, 2.2],
-      [-3.9, 1.15, 1.4],
-      [xs[0] + 0.1, 1.05, 1.35],
-      [-1.3, 1.0, 0.3],
-      [xs[1] + 0.1, 1.05, 0.55],
-      [1.4, 1.0, 0.4],
-      [xs[2] + 0.1, 1.05, 1.35],
-      [5.4, 0.8, 0.6],
+      [-6.2, 1.8, 2.2],
+      [-4.6, 1.15, 1.4],
+      ...xs.flatMap((x, i): [number, number, number][] => [
+        [x + 0.1, 1.05, zs[i] + 2.85],
+        ...(i < xs.length - 1 ? [[x + 0.875, 1.0, 0.35] as [number, number, number]] : []),
+      ]),
+      [6.0, 0.8, 0.6],
     ],
     update(k, _f, c) {
       let n = 0

@@ -290,6 +290,23 @@ export const projects: Project[] = [
     tags: ['Computer vision', 'Climate'],
   },
   {
+    name: 'News Intelligence',
+    uses: ['Python', 'Scikit-learn', 'React', 'TypeScript'],
+    blurb: 'Live headlines from about 900 publisher feeds in 14 languages, grouped into stories, with topic and region filters. No server and no API key.',
+    repo: 'https://github.com/Rishi-466/tech-news-intelligence',
+    live: 'https://news.rishikas.cv',
+    team: false,
+    tags: ['News', 'Open data'],
+  },
+  {
+    name: 'Evidence Travel Planner',
+    uses: ['Python'],
+    blurb: 'Command-line day planner for Hyderabad on open data: hard filters, a constraint solver and an independent validator. Nothing checked in the field yet.',
+    repo: 'https://github.com/Rishi-466/evidence-travel-planner',
+    team: false,
+    tags: ['Planning', 'Open data'],
+  },
+  {
     name: 'MediZen',
     uses: ['React', 'TypeScript', 'Supabase', 'Three.js'],
     blurb: 'Medical info web app: anatomy explorer, medicine scanner and city health reports.',

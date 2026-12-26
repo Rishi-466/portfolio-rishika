@@ -527,19 +527,32 @@ button.link {
 }
 
 /* ───────── solo ───────── */
+/* five projects have to fit one screen beside the crates */
 .solo li {
-  padding: 14px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 14px;
+  align-items: baseline;
+  padding: 9px 0;
   border-top: 2px solid var(--ink);
 }
+.solo .go {
+  white-space: nowrap;
+}
+.solo .go a + a {
+  margin-left: 10px;
+}
 .solo h3 {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 800;
   font-stretch: 85%;
   line-height: 1.1;
 }
 .solo p {
-  margin: 2px 0 6px;
-  max-width: 32em;
+  grid-column: 1 / -1;
+  margin: 2px 0 3px;
+  max-width: 36em;
+  font-size: 0.95rem;
 }
 
 /* ───────── skills ───────── */

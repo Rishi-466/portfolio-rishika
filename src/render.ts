@@ -140,7 +140,7 @@ function solo() {
         .filter((p) => !p.team)
         .map(
           (p, i) =>
-            `<li data-sync="solo" data-k="${i}"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p>${ext(p.repo, 'Code')}</li>`,
+            `<li data-sync="solo" data-k="${i}"><h3>${esc(p.name)}</h3><span class="go">${p.live ? ext(p.live, 'Open live') + ' ' : ''}${ext(p.repo, 'Code')}</span><p>${esc(p.blurb)}</p></li>`,
         )
         .join('')}
     </ul>`,
